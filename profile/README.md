@@ -50,6 +50,7 @@ The AI Digest. File a ChatGPT share link and read the session back as a newspape
 <p><sub>Next.js static export · Python Worker · D1 · R2 · Cloudflare Access</sub></p>
 
 <br clear="all">
+<br>
 
 <a href="https://akshayprabhakant.com/quiz">
   <picture>
@@ -65,6 +66,7 @@ The Quiz Room. Timed multiple-choice quizzes in sets under topics, marked only w
 <p><sub>Next.js static export · Python Worker · D1 · Cloudflare Access</sub></p>
 
 <br clear="all">
+<br>
 
 <a href="https://akshayprabhakant.com/elections/india/">
   <picture>
@@ -80,6 +82,7 @@ A map of India's elected representatives, from India to state to MP or MLA, buil
 <p><sub>Next.js static export · Worker · D1 · R2</sub></p>
 
 <br clear="all">
+<br>
 
 <a href="https://akshayprabhakant.com/time-track">
   <picture>
@@ -95,6 +98,7 @@ A multi-timer day tracker. Signed in, a day's timers run on the server and are s
 <p><sub>Next.js static export · Python Worker · D1 · Cloudflare Access</sub></p>
 
 <br clear="all">
+<br>
 
 ## What they share
 
@@ -112,6 +116,7 @@ Classic Light and Classic Dark, and site-shell: the Worker that adds the theme a
 <p><sub>TypeScript · Cloudflare Worker · package pinned by git tag</sub></p>
 
 <br clear="all">
+<br>
 
 <a href="https://github.com/akshaydev17-portfolio-apps/my-skills-package">
   <picture>
@@ -127,6 +132,7 @@ Agent skill plugins, one npm package per skill. One of them, <code>portfolio-app
 <p><sub>npm packages · Claude Code, Codex, Gemini/Antigravity, DeepSeek Harness</sub></p>
 
 <br clear="all">
+<br>
 
 ## How the pieces fit
 
