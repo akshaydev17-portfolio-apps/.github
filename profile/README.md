@@ -136,25 +136,14 @@ Agent skill plugins, one npm package per skill. One of them, <code>portfolio-app
 
 ## How the pieces fit
 
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 280, "diagramPadding": 84}}}%%
-flowchart LR
-    Z{{"akshayprabhakant.com<br/>one route per app"}}
-    GP[("GitHub Pages<br/>akshayDev17.github.io")]
-    Z -- "/chat-archives" --> CA
-    Z -- "/quiz" --> QZ
-    Z -- "/time-track" --> TT
-    Z -- "/elections" --> EA
-    Z -- "/" --> SH
-    GP -- "the homepage" --> SH
-    subgraph CF["Cloudflare Workers<br/>each repository's GitHub Actions deploys on merge to main"]
-        CA["<b>ai-chat-archive</b><br/>static Worker + Python API Worker<br/>Access sign-in on the copy desk"] --> CAD[("D1 · R2")]
-        QZ["<b>quiz-app</b><br/>static Worker + Python API Worker<br/>Access sign-in to take a quiz"] --> QZD[("D1")]
-        TT["<b>time-track</b><br/>static Worker + Python API Worker<br/>Access sign-in for saved trackers"] --> TTD[("D1")]
-        EA["<b>election-atlas</b><br/>one Worker<br/>public, no sign-in"] --> EAR[("R2 at runtime<br/>D1 at deploy")]
-        SH["<b>site-themes</b><br/>site-shell Worker, shared by every app<br/>compose(): theme + site row"]
-    end
-```
+<p align="center">
+  <picture>
+    <source media="(max-width: 1099px) and (prefers-color-scheme: dark)" srcset="assets/diagram-narrow-dark.svg">
+    <source media="(max-width: 1099px)" srcset="assets/diagram-narrow-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-wide-dark.svg">
+    <img src="assets/diagram-wide-light.svg" alt="How the pieces fit. akshayprabhakant.com sends one route to each app, and every app is a Cloudflare Worker that its repository’s GitHub Actions deploys on merge to main. /chat-archives goes to ai-chat-archive: a static Worker and a Python API Worker, Access sign-in on the copy desk, data in D1 and R2. /quiz goes to quiz-app: a static Worker and a Python API Worker, Access sign-in to take a quiz, data in D1. /time-track goes to time-track: a static Worker and a Python API Worker, Access sign-in for saved trackers, data in D1. /elections goes to election-atlas: one Worker, public with no sign-in, R2 at runtime and D1 at deploy. / goes to site-themes: the site-shell Worker, shared by every app, whose compose() adds the theme and the site row; GitHub Pages (akshayDev17.github.io) hands it the homepage.">
+  </picture>
+</p>
 
 Every app is a Cloudflare Worker on its own route of the one domain. Each app's Worker hands its HTML to site-shell (`compose()`, over a service binding), which adds the theme and the site row; if site-shell is unreachable, the page is served as built. Sign-in is Cloudflare Access with an email one-time PIN, and only on the paths that need it.
 
