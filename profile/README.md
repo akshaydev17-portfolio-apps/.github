@@ -43,14 +43,11 @@ The repositories behind [akshayprabhakant.com](https://akshayprabhakant.com): th
   </picture>
 </a>
 
-<h3><a href="https://github.com/akshaydev17-portfolio-apps/ai-chat-archive">ai-chat-archive</a></h3>
+<p><b><a href="https://github.com/akshaydev17-portfolio-apps/ai-chat-archive">ai-chat-archive</a></b> · live at <a href="https://akshayprabhakant.com/chat-archives"><code>/chat-archives</code></a></p>
 
 The AI Digest. File a ChatGPT share link and read the session back as a newspaper story: the report as the article, the transcript as the interview. Public reads, private writes.
 
-<p>
-Live at <a href="https://akshayprabhakant.com/chat-archives"><code>/chat-archives</code></a><br>
-<sub>Next.js static export · Python Worker · D1 · R2 · Cloudflare Access</sub>
-</p>
+<p><sub>Next.js static export · Python Worker · D1 · R2 · Cloudflare Access</sub></p>
 
 <br clear="all">
 
@@ -61,14 +58,11 @@ Live at <a href="https://akshayprabhakant.com/chat-archives"><code>/chat-archive
   </picture>
 </a>
 
-<h3><a href="https://github.com/akshaydev17-portfolio-apps/quiz-app">quiz-app</a></h3>
+<p><b><a href="https://github.com/akshaydev17-portfolio-apps/quiz-app">quiz-app</a></b> · live at <a href="https://akshayprabhakant.com/quiz"><code>/quiz</code></a></p>
 
 The Quiz Room. Timed multiple-choice quizzes in sets under topics, marked only when the solver submits or the clock runs out. Taking one is invite-only.
 
-<p>
-Live at <a href="https://akshayprabhakant.com/quiz"><code>/quiz</code></a><br>
-<sub>Next.js static export · Python Worker · D1 · Cloudflare Access</sub>
-</p>
+<p><sub>Next.js static export · Python Worker · D1 · Cloudflare Access</sub></p>
 
 <br clear="all">
 
@@ -79,14 +73,11 @@ Live at <a href="https://akshayprabhakant.com/quiz"><code>/quiz</code></a><br>
   </picture>
 </a>
 
-<h3><a href="https://github.com/akshaydev17-portfolio-apps/election-atlas">election-atlas</a></h3>
+<p><b><a href="https://github.com/akshaydev17-portfolio-apps/election-atlas">election-atlas</a></b> · live at <a href="https://akshayprabhakant.com/elections/"><code>/elections</code></a></p>
 
 A map of India's elected representatives, from India to state to MP or MLA, built only from published government sources.
 
-<p>
-Live at <a href="https://akshayprabhakant.com/elections/"><code>/elections</code></a><br>
-<sub>Next.js static export · Worker · D1 · R2</sub>
-</p>
+<p><sub>Next.js static export · Worker · D1 · R2</sub></p>
 
 <br clear="all">
 
@@ -97,14 +88,11 @@ Live at <a href="https://akshayprabhakant.com/elections/"><code>/elections</code
   </picture>
 </a>
 
-<h3><a href="https://github.com/akshaydev17-portfolio-apps/time-track">time-track</a></h3>
+<p><b><a href="https://github.com/akshaydev17-portfolio-apps/time-track">time-track</a></b> · live at <a href="https://akshayprabhakant.com/time-track"><code>/time-track</code></a></p>
 
 A multi-timer day tracker. Signed in, a day's timers run on the server and are saved to history and charts. Signed out, ten browser-only stopwatches.
 
-<p>
-Live at <a href="https://akshayprabhakant.com/time-track"><code>/time-track</code></a><br>
-<sub>Next.js static export · Python Worker · D1 · Cloudflare Access</sub>
-</p>
+<p><sub>Next.js static export · Python Worker · D1 · Cloudflare Access</sub></p>
 
 <br clear="all">
 
@@ -117,13 +105,11 @@ Live at <a href="https://akshayprabhakant.com/time-track"><code>/time-track</cod
   </picture>
 </a>
 
-<h3><a href="https://github.com/akshaydev17-portfolio-apps/site-themes">site-themes</a></h3>
+<p><b><a href="https://github.com/akshaydev17-portfolio-apps/site-themes">site-themes</a></b></p>
 
 Classic Light and Classic Dark, and site-shell: the Worker that adds the theme and the site row to each app's HTML as it streams out. One merged change reaches every app at its next page view.
 
-<p>
-<sub>TypeScript · Cloudflare Worker · package pinned by git tag</sub>
-</p>
+<p><sub>TypeScript · Cloudflare Worker · package pinned by git tag</sub></p>
 
 <br clear="all">
 
@@ -134,13 +120,11 @@ Classic Light and Classic Dark, and site-shell: the Worker that adds the theme a
   </picture>
 </a>
 
-<h3><a href="https://github.com/akshaydev17-portfolio-apps/my-skills-package">my-skills-package</a></h3>
+<p><b><a href="https://github.com/akshaydev17-portfolio-apps/my-skills-package">my-skills-package</a></b></p>
 
 Agent skill plugins, one npm package per skill. One of them, <code>portfolio-app</code>, sets up a new app on the site: its Access app, its D1 database and its GitHub secrets.
 
-<p>
-<sub>npm packages · Claude Code, Codex, Gemini/Antigravity, DeepSeek Harness</sub>
-</p>
+<p><sub>npm packages · Claude Code, Codex, Gemini/Antigravity, DeepSeek Harness</sub></p>
 
 <br clear="all">
 
