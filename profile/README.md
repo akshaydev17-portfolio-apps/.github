@@ -36,91 +36,113 @@ The repositories behind [akshayprabhakant.com](https://akshayprabhakant.com): th
 
 ## The apps
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://akshayprabhakant.com/chat-archives">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-chat-dark.webp">
-          <img src="assets/card-chat-light.webp" width="100%" alt="The AI Digest front page: a newspaper masthead, two lead stories side by side and a third below, each a filed chat session.">
-        </picture>
-      </a>
-      <br>
-      <b><a href="https://github.com/akshaydev17-portfolio-apps/ai-chat-archive">ai-chat-archive</a></b> · live at <a href="https://akshayprabhakant.com/chat-archives"><code>/chat-archives</code></a><br>
-      The AI Digest. File a ChatGPT share link and read the session back as a newspaper story. Public reads, private writes.<br>
-      <sub>Next.js static export · Python Worker · D1 · R2 · Cloudflare Access</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://akshayprabhakant.com/quiz">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-quiz-dark.webp">
-          <img src="assets/card-quiz-light.webp" width="100%" alt="The Quiz Room, signed out: the list of quiz topics, each with its count of subtopics and quizzes.">
-        </picture>
-      </a>
-      <br>
-      <b><a href="https://github.com/akshaydev17-portfolio-apps/quiz-app">quiz-app</a></b> · live at <a href="https://akshayprabhakant.com/quiz"><code>/quiz</code></a><br>
-      The Quiz Room. Timed multiple-choice quizzes, marked only when the solver submits or the clock runs out. Taking one is invite-only.<br>
-      <sub>Next.js static export · Python Worker · D1 · Cloudflare Access</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://akshayprabhakant.com/elections/india/">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-atlas-dark.webp">
-          <img src="assets/card-atlas-light.webp" width="100%" alt="The Election Atlas of India: a year picker from 1980 to 2024, the constituency map coloured by winning party, the party table and the council of ministers.">
-        </picture>
-      </a>
-      <br>
-      <b><a href="https://github.com/akshaydev17-portfolio-apps/election-atlas">election-atlas</a></b> · live at <a href="https://akshayprabhakant.com/elections/"><code>/elections</code></a><br>
-      A map of India's elected representatives, from India to state to MP or MLA, built only from published government sources.<br>
-      <sub>Next.js static export · Worker · D1 · R2</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://akshayprabhakant.com/time-track">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-time-track-dark.webp">
-          <img src="assets/card-time-track-light.webp" width="100%" alt="Time Track, signed out: ten stopwatch cards, each with a start button, that run in the browser only.">
-        </picture>
-      </a>
-      <br>
-      <b><a href="https://github.com/akshaydev17-portfolio-apps/time-track">time-track</a></b> · live at <a href="https://akshayprabhakant.com/time-track"><code>/time-track</code></a><br>
-      A multi-timer day tracker. Signed in, a day's timers run on the server and are saved to history and charts. Signed out, ten browser-only stopwatches.<br>
-      <sub>Next.js static export · Python Worker · D1 · Cloudflare Access</sub>
-    </td>
-  </tr>
-</table>
+<a href="https://akshayprabhakant.com/chat-archives">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-chat-dark.webp">
+    <img align="left" width="388" src="assets/card-chat-light.webp" alt="The AI Digest front page: a newspaper masthead, two lead stories side by side and a third below, each a filed chat session.">
+  </picture>
+</a>
+
+<h3><a href="https://github.com/akshaydev17-portfolio-apps/ai-chat-archive">ai-chat-archive</a></h3>
+
+The AI Digest. File a ChatGPT share link and read the session back as a newspaper story: the report as the article, the transcript as the interview. Public reads, private writes.
+
+<p>
+Live at <a href="https://akshayprabhakant.com/chat-archives"><code>/chat-archives</code></a><br>
+<sub>Next.js static export · Python Worker · D1 · R2 · Cloudflare Access</sub>
+</p>
+
+<br clear="all">
+
+<a href="https://akshayprabhakant.com/quiz">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-quiz-dark.webp">
+    <img align="right" width="388" src="assets/card-quiz-light.webp" alt="The Quiz Room, signed out: the list of quiz topics, each with its count of subtopics and quizzes.">
+  </picture>
+</a>
+
+<h3><a href="https://github.com/akshaydev17-portfolio-apps/quiz-app">quiz-app</a></h3>
+
+The Quiz Room. Timed multiple-choice quizzes in sets under topics, marked only when the solver submits or the clock runs out. Taking one is invite-only.
+
+<p>
+Live at <a href="https://akshayprabhakant.com/quiz"><code>/quiz</code></a><br>
+<sub>Next.js static export · Python Worker · D1 · Cloudflare Access</sub>
+</p>
+
+<br clear="all">
+
+<a href="https://akshayprabhakant.com/elections/india/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-atlas-dark.webp">
+    <img align="left" width="388" src="assets/card-atlas-light.webp" alt="The Election Atlas of India: a year picker from 1980 to 2024, the constituency map coloured by winning party, the party table and the council of ministers.">
+  </picture>
+</a>
+
+<h3><a href="https://github.com/akshaydev17-portfolio-apps/election-atlas">election-atlas</a></h3>
+
+A map of India's elected representatives, from India to state to MP or MLA, built only from published government sources.
+
+<p>
+Live at <a href="https://akshayprabhakant.com/elections/"><code>/elections</code></a><br>
+<sub>Next.js static export · Worker · D1 · R2</sub>
+</p>
+
+<br clear="all">
+
+<a href="https://akshayprabhakant.com/time-track">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-time-track-dark.webp">
+    <img align="right" width="388" src="assets/card-time-track-light.webp" alt="Time Track, signed out: ten stopwatch cards, each with a start button, that run in the browser only.">
+  </picture>
+</a>
+
+<h3><a href="https://github.com/akshaydev17-portfolio-apps/time-track">time-track</a></h3>
+
+A multi-timer day tracker. Signed in, a day's timers run on the server and are saved to history and charts. Signed out, ten browser-only stopwatches.
+
+<p>
+Live at <a href="https://akshayprabhakant.com/time-track"><code>/time-track</code></a><br>
+<sub>Next.js static export · Python Worker · D1 · Cloudflare Access</sub>
+</p>
+
+<br clear="all">
 
 ## What they share
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/akshaydev17-portfolio-apps/site-themes">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-site-themes-dark.svg">
-          <img src="assets/card-site-themes-light.svg" width="100%" alt="site-themes: the Classic Light and Classic Dark themes side by side, each with its Newsreader and IBM Plex Mono type and its surface, card, text, accent, ok, warn and danger colours.">
-        </picture>
-      </a>
-      <br>
-      <b><a href="https://github.com/akshaydev17-portfolio-apps/site-themes">site-themes</a></b><br>
-      Classic Light and Classic Dark, and site-shell: the Worker that adds the theme and the site row to each app's HTML as it streams out.<br>
-      <sub>TypeScript · Cloudflare Worker · package pinned by git tag</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/akshaydev17-portfolio-apps/my-skills-package">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/card-my-skills-package-dark.svg">
-          <img src="assets/card-my-skills-package-light.svg" width="100%" alt="my-skills-package: one npm package per skill. coursework-author, coursework-simplify, coursework-tutor, design-decision-audit and @akshaydev17/portfolio-app, which is not yet on npm.">
-        </picture>
-      </a>
-      <br>
-      <b><a href="https://github.com/akshaydev17-portfolio-apps/my-skills-package">my-skills-package</a></b><br>
-      Agent skill plugins, one npm package per skill. One of them, <code>portfolio-app</code>, sets up a new app on the site: its Access app, its D1 database and its GitHub secrets.<br>
-      <sub>npm packages · Claude Code, Codex, Gemini/Antigravity, DeepSeek Harness</sub>
-    </td>
-  </tr>
-</table>
+<a href="https://github.com/akshaydev17-portfolio-apps/site-themes">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-site-themes-dark.svg">
+    <img align="left" width="388" src="assets/card-site-themes-light.svg" alt="site-themes: the Classic Light and Classic Dark themes side by side, each with its Newsreader and IBM Plex Mono type and its surface, card, text, accent, ok, warn and danger colours.">
+  </picture>
+</a>
+
+<h3><a href="https://github.com/akshaydev17-portfolio-apps/site-themes">site-themes</a></h3>
+
+Classic Light and Classic Dark, and site-shell: the Worker that adds the theme and the site row to each app's HTML as it streams out. One merged change reaches every app at its next page view.
+
+<p>
+<sub>TypeScript · Cloudflare Worker · package pinned by git tag</sub>
+</p>
+
+<br clear="all">
+
+<a href="https://github.com/akshaydev17-portfolio-apps/my-skills-package">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-my-skills-package-dark.svg">
+    <img align="right" width="388" src="assets/card-my-skills-package-light.svg" alt="my-skills-package: one npm package per skill. coursework-author, coursework-simplify, coursework-tutor, design-decision-audit and @akshaydev17/portfolio-app, which is not yet on npm.">
+  </picture>
+</a>
+
+<h3><a href="https://github.com/akshaydev17-portfolio-apps/my-skills-package">my-skills-package</a></h3>
+
+Agent skill plugins, one npm package per skill. One of them, <code>portfolio-app</code>, sets up a new app on the site: its Access app, its D1 database and its GitHub secrets.
+
+<p>
+<sub>npm packages · Claude Code, Codex, Gemini/Antigravity, DeepSeek Harness</sub>
+</p>
+
+<br clear="all">
 
 ## How the pieces fit
 
