@@ -137,7 +137,7 @@ Agent skill plugins, one npm package per skill. One of them, <code>portfolio-app
 ## How the pieces fit
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 280}}}%%
+%%{init: {"flowchart": {"wrappingWidth": 280, "diagramPadding": 84}}}%%
 flowchart LR
     Z{{"akshayprabhakant.com<br/>one route per app"}}
     GP[("GitHub Pages<br/>akshayDev17.github.io")]
