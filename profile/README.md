@@ -137,43 +137,38 @@ Agent skill plugins, one npm package per skill. One of them, <code>portfolio-app
 ## How the pieces fit
 
 ```mermaid
-flowchart TB
-    V(["Visitor"]) --> Z{{"akshayprabhakant.com · one route per app"}}
-
+flowchart LR
+    Z{{"akshayprabhakant.com<br/>one route per app"}}
     Z -- "/chat-archives" --> CA
     Z -- "/quiz" --> QZ
     Z -- "/time-track" --> TT
     Z -- "/elections" --> EA
     Z -- "/" --> SH
-
-    subgraph CI["Cloudflare Workers · each repository's GitHub Actions deploys its own on merge to main"]
-        subgraph chat["ai-chat-archive"]
-            CA["static Worker<br/>+ Python API Worker"]
-            CA --> CAD[("D1<br/>ai-chat-archive")]
-            CA --> CAR[("R2<br/>ai-chat-archive-media")]
-            CA -. "copy desk" .- CAX{{"Access<br/>sign-in"}}
-        end
-        subgraph quiz["quiz-app"]
-            QZ["static Worker<br/>+ Python API Worker"]
-            QZ --> QZD[("D1<br/>quiz-app")]
-            QZ -. "taking a quiz" .- QZX{{"Access<br/>sign-in"}}
-        end
-        subgraph tt["time-track"]
-            TT["static Worker<br/>+ Python API Worker"]
-            TT --> TTD[("D1<br/>time-track")]
-            TT -. "saved trackers" .- TTX{{"Access<br/>sign-in"}}
+    subgraph CF["Cloudflare Workers · each repository's GitHub Actions deploys its own on merge to main"]
+        subgraph themes["site-themes"]
+            SH["site-shell Worker<br/>shared theme + site row<br/>every app calls compose()"]
         end
         subgraph atlas["election-atlas"]
             EA["one Worker<br/>public, no sign-in"]
-            EA --> EAR[("R2<br/>election-atlas-docs")]
-            EA -. "built from" .- EAD[("D1<br/>election-atlas")]
+            EA --> EAR[("R2")]
+            EA -. "built from" .- EAD[("D1")]
         end
-        subgraph themes["site-themes"]
-            SH["site-shell Worker<br/>shared theme + site row"]
+        subgraph tt["time-track"]
+            TT["static Worker<br/>+ Python API Worker"]
+            TT --> TTD[("D1")]
+            TT -. "saved trackers" .- TTX{{"Access sign-in"}}
+        end
+        subgraph quiz["quiz-app"]
+            QZ["static Worker<br/>+ Python API Worker"]
+            QZ --> QZD[("D1")]
+            QZ -. "taking a quiz" .- QZX{{"Access sign-in"}}
+        end
+        subgraph chat["ai-chat-archive"]
+            CA["static Worker<br/>+ Python API Worker"]
+            CA --> CAD[("D1 · R2")]
+            CA -. "copy desk" .- CAX{{"Access sign-in"}}
         end
     end
-
-    CA & QZ & TT & EA -. "compose()" .-> SH
     SH -- "composes the homepage" --> GP[("GitHub Pages<br/>akshayDev17.github.io")]
 ```
 
@@ -181,14 +176,14 @@ Every app is a Cloudflare Worker on its own route of the one domain. Each app's 
 
 ## How it ships
 
-| Repository | What a merge to `main` does |
-|---|---|
-| [quiz-app](https://github.com/akshaydev17-portfolio-apps/quiz-app), [time-track](https://github.com/akshaydev17-portfolio-apps/time-track) | CI runs the tests, applies the D1 migrations and deploys the API Worker, then deploys the frontend Worker. Both deploys first check that Cloudflare Access still guards the app. |
-| [ai-chat-archive](https://github.com/akshaydev17-portfolio-apps/ai-chat-archive) | CI runs the tests, then deploys the API Worker (D1 migrations first) and the frontend Worker. The API deploy refuses unless the write API is behind Access. |
-| [election-atlas](https://github.com/akshaydev17-portfolio-apps/election-atlas) | CI runs its gates and tests, then the deploy: build, export the data from D1, run the provenance gate, deploy the Worker, smoke-test. |
-| [site-themes](https://github.com/akshaydev17-portfolio-apps/site-themes) | Deploys site-shell; every composed page shows it at its next view. A release of the theme package is a git tag. |
-| [akshayDev17.github.io](https://github.com/akshaydev17-portfolio-apps/akshayDev17.github.io) | GitHub Pages publishes `main`, then a live check of the homepage runs. |
-| [my-skills-package](https://github.com/akshaydev17-portfolio-apps/my-skills-package) | No npm package is published on a merge. A release is a manual run of the release workflow, one package at a time. |
+What a merge to `main` does in each repository:
+
+- **[quiz-app](https://github.com/akshaydev17-portfolio-apps/quiz-app), [time-track](https://github.com/akshaydev17-portfolio-apps/time-track)**: CI runs the tests, applies the D1 migrations and deploys the API Worker, then deploys the frontend Worker. Both deploys first check that Cloudflare Access still guards the app.
+- **[ai-chat-archive](https://github.com/akshaydev17-portfolio-apps/ai-chat-archive)**: CI runs the tests, then deploys the API Worker (D1 migrations first) and the frontend Worker. The API deploy refuses unless the write API is behind Access.
+- **[election-atlas](https://github.com/akshaydev17-portfolio-apps/election-atlas)**: CI runs its gates and tests, then the deploy: build, export the data from D1, run the provenance gate, deploy the Worker, smoke-test.
+- **[site-themes](https://github.com/akshaydev17-portfolio-apps/site-themes)**: Deploys site-shell; every composed page shows it at its next view. A release of the theme package is a git tag.
+- **[akshayDev17.github.io](https://github.com/akshaydev17-portfolio-apps/akshayDev17.github.io)**: GitHub Pages publishes `main`, then a live check of the homepage runs.
+- **[my-skills-package](https://github.com/akshaydev17-portfolio-apps/my-skills-package)**: No npm package is published on a merge. A release is a manual run of the release workflow, one package at a time.
 
 ## Start here
 
