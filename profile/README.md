@@ -137,39 +137,23 @@ Agent skill plugins, one npm package per skill. One of them, <code>portfolio-app
 ## How the pieces fit
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 280}}}%%
 flowchart LR
     Z{{"akshayprabhakant.com<br/>one route per app"}}
+    GP[("GitHub Pages<br/>akshayDev17.github.io")]
     Z -- "/chat-archives" --> CA
     Z -- "/quiz" --> QZ
     Z -- "/time-track" --> TT
     Z -- "/elections" --> EA
     Z -- "/" --> SH
-    subgraph CF["Cloudflare Workers · each repository's GitHub Actions deploys its own on merge to main"]
-        subgraph themes["site-themes"]
-            SH["site-shell Worker<br/>shared theme + site row<br/>every app calls compose()"]
-        end
-        subgraph atlas["election-atlas"]
-            EA["one Worker<br/>public, no sign-in"]
-            EA --> EAR[("R2")]
-            EA -. "built from" .- EAD[("D1")]
-        end
-        subgraph tt["time-track"]
-            TT["static Worker<br/>+ Python API Worker"]
-            TT --> TTD[("D1")]
-            TT -. "saved trackers" .- TTX{{"Access sign-in"}}
-        end
-        subgraph quiz["quiz-app"]
-            QZ["static Worker<br/>+ Python API Worker"]
-            QZ --> QZD[("D1")]
-            QZ -. "taking a quiz" .- QZX{{"Access sign-in"}}
-        end
-        subgraph chat["ai-chat-archive"]
-            CA["static Worker<br/>+ Python API Worker"]
-            CA --> CAD[("D1 · R2")]
-            CA -. "copy desk" .- CAX{{"Access sign-in"}}
-        end
+    GP -- "the homepage" --> SH
+    subgraph CF["Cloudflare Workers<br/>each repository's GitHub Actions deploys on merge to main"]
+        CA["<b>ai-chat-archive</b><br/>static Worker + Python API Worker<br/>Access sign-in on the copy desk"] --> CAD[("D1 · R2")]
+        QZ["<b>quiz-app</b><br/>static Worker + Python API Worker<br/>Access sign-in to take a quiz"] --> QZD[("D1")]
+        TT["<b>time-track</b><br/>static Worker + Python API Worker<br/>Access sign-in for saved trackers"] --> TTD[("D1")]
+        EA["<b>election-atlas</b><br/>one Worker<br/>public, no sign-in"] --> EAR[("R2 at runtime<br/>D1 at deploy")]
+        SH["<b>site-themes</b><br/>site-shell Worker, shared by every app<br/>compose(): theme + site row"]
     end
-    SH -- "composes the homepage" --> GP[("GitHub Pages<br/>akshayDev17.github.io")]
 ```
 
 Every app is a Cloudflare Worker on its own route of the one domain. Each app's Worker hands its HTML to site-shell (`compose()`, over a service binding), which adds the theme and the site row; if site-shell is unreachable, the page is served as built. Sign-in is Cloudflare Access with an email one-time PIN, and only on the paths that need it.
