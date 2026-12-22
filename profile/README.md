@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="100%" alt="Portfolio Apps: the apps on akshayprabhakant.com. One site, one route per app: / is Home, /chat-archives is AI Digest, /quiz is Quiz Room, /elections is Election Atlas, /time-track is Time Track.">
+    <img src="assets/banner-light.svg" width="100%" alt="Portfolio Apps: the apps on akshayprabhakant.com. One site, one route per app: / is Home, /chat-archives is AI Digest, /quiz is Quiz Room, /graph is Graph Notes, /elections is Election Atlas, /time-track is Time Track.">
   </picture>
 </p>
 
@@ -15,7 +15,7 @@
   <img src="assets/badge-deploy.svg" height="28" alt="deploy: GitHub Actions on main">
 </p>
 
-The repositories behind [akshayprabhakant.com](https://akshayprabhakant.com): the homepage, four apps that each own one route on it, the theme and site row they all share, and a shelf of agent skills.
+The repositories behind [akshayprabhakant.com](https://akshayprabhakant.com): the homepage, five apps that each own one route on it, the theme and site row they all share, and a shelf of agent skills.
 
 ## The site
 
@@ -68,10 +68,26 @@ The Quiz Room. Timed multiple-choice quizzes in sets under topics, marked only w
 <br clear="all">
 <br>
 
+<a href="https://akshayprabhakant.com/graph/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-graph-dark.webp">
+    <img align="left" width="388" src="assets/card-graph-light.webp" alt="Graph Notes, signed out: a public graph open to view only, its note cards in coloured groups joined by links, with the zoom buttons and a small map of the whole graph.">
+  </picture>
+</a>
+
+<p><b>graph-notes</b> · live at <a href="https://akshayprabhakant.com/graph/"><code>/graph</code></a> · private repository</p>
+
+Graph Notes. A personal knowledge graph: Markdown notes as cards on a canvas, joined by labelled links. A graph its owner makes public opens for anyone, view only. Editing is behind sign-in.
+
+<p><sub>Next.js static export · Python Worker · D1 · R2 · Cloudflare Access</sub></p>
+
+<br clear="all">
+<br>
+
 <a href="https://akshayprabhakant.com/elections/india/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/card-atlas-dark.webp">
-    <img align="left" width="388" src="assets/card-atlas-light.webp" alt="The Election Atlas of India: a year picker from 1980 to 2024, the constituency map coloured by winning party, the party table and the council of ministers.">
+    <img align="right" width="388" src="assets/card-atlas-light.webp" alt="The Election Atlas of India: a year picker from 1980 to 2024, the constituency map coloured by winning party, the party table and the council of ministers.">
   </picture>
 </a>
 
@@ -87,7 +103,7 @@ A map of India's elected representatives, from India to state to MP or MLA, buil
 <a href="https://akshayprabhakant.com/time-track">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/card-time-track-dark.webp">
-    <img align="right" width="388" src="assets/card-time-track-light.webp" alt="Time Track, signed out: ten stopwatch cards, each with a start button, that run in the browser only.">
+    <img align="left" width="388" src="assets/card-time-track-light.webp" alt="Time Track, signed out: ten stopwatch cards, each with a start button, that run in the browser only.">
   </picture>
 </a>
 
@@ -141,7 +157,7 @@ Agent skill plugins, one npm package per skill. One of them, <code>portfolio-app
     <source media="(max-width: 1099px) and (prefers-color-scheme: dark)" srcset="assets/diagram-narrow-dark.svg">
     <source media="(max-width: 1099px)" srcset="assets/diagram-narrow-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-wide-dark.svg">
-    <img src="assets/diagram-wide-light.svg" alt="How the pieces fit. akshayprabhakant.com sends one route to each app, and every app is a Cloudflare Worker that its repository’s GitHub Actions deploys on merge to main. /chat-archives goes to ai-chat-archive: a static Worker and a Python API Worker, Access sign-in on the copy desk, data in D1 and R2. /quiz goes to quiz-app: a static Worker and a Python API Worker, Access sign-in to take a quiz, data in D1. /time-track goes to time-track: a static Worker and a Python API Worker, Access sign-in for saved trackers, data in D1. /elections goes to election-atlas: one Worker, public with no sign-in, R2 at runtime and D1 at deploy. / goes to site-themes: the site-shell Worker, shared by every app, whose compose() adds the theme and the site row; GitHub Pages (akshayDev17.github.io) hands it the homepage.">
+    <img src="assets/diagram-wide-light.svg" alt="How the pieces fit. akshayprabhakant.com sends one route to each app, and every app is a Cloudflare Worker that its repository’s GitHub Actions deploys on merge to main. /chat-archives goes to ai-chat-archive: a static Worker and a Python API Worker, Access sign-in on the copy desk, data in D1 and R2. /quiz goes to quiz-app: a static Worker and a Python API Worker, Access sign-in to take a quiz, data in D1. /graph goes to graph-notes: a static Worker and a Python API Worker, Access sign-in for your own graphs, data in D1 and R2. /time-track goes to time-track: a static Worker and a Python API Worker, Access sign-in for saved trackers, data in D1. /elections goes to election-atlas: one Worker, public with no sign-in, R2 at runtime and D1 at deploy. / goes to site-themes: the site-shell Worker, shared by every app, whose compose() adds the theme and the site row; GitHub Pages (akshayDev17.github.io) hands it the homepage.">
   </picture>
 </p>
 
@@ -153,6 +169,7 @@ What a merge to `main` does in each repository:
 
 - **[quiz-app](https://github.com/akshaydev17-portfolio-apps/quiz-app), [time-track](https://github.com/akshaydev17-portfolio-apps/time-track)**: CI runs the tests, applies the D1 migrations and deploys the API Worker, then deploys the frontend Worker. Both deploys first check that Cloudflare Access still guards the app.
 - **[ai-chat-archive](https://github.com/akshaydev17-portfolio-apps/ai-chat-archive)**: CI runs the tests, then deploys the API Worker (D1 migrations first) and the frontend Worker. The API deploy refuses unless the write API is behind Access.
+- **graph-notes** (private repository): CI runs the tests, applies the D1 migrations and deploys the API Worker, then deploys the frontend Worker. Both deploys first check that Cloudflare Access still guards the sign-in page and the private API, and opens nothing but the public pages.
 - **[election-atlas](https://github.com/akshaydev17-portfolio-apps/election-atlas)**: CI runs its gates and tests, then the deploy: build, export the data from D1, run the provenance gate, deploy the Worker, smoke-test.
 - **[site-themes](https://github.com/akshaydev17-portfolio-apps/site-themes)**: Deploys site-shell; every composed page shows it at its next view. A release of the theme package is a git tag.
 - **[akshayDev17.github.io](https://github.com/akshaydev17-portfolio-apps/akshayDev17.github.io)**: GitHub Pages publishes `main`, then a live check of the homepage runs.
